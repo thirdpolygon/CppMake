@@ -1,17 +1,30 @@
-image: 
-  name: sonarsource/sonar-scanner-cli:11
-  entrypoint: [""]
-
 variables:
   SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
   GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
 
 stages:
-  - build-sonar
+  - analyze-cpp
+  - sonarqube
 
+cppcheck:
+  stage: analyze-cpp
+  image: ubuntu:latest
+  script:
+    - apt-get update && apt-get install -y cppcheck
+    - cppcheck --enable=all --xml --xml-version=2 . 2> cppcheck-report.xml
+  allow_failure: true
+  artifacts:
+    paths:
+      - cppcheck-report.xml
+    expire_in: 1 hour
 
 build-sonar:
   stage: build-sonar
+  image: 
+    name: sonarsource/sonar-scanner-cli:11
+    entrypoint: [""]
+  dependencies:
+    - cppcheck
   
   cache:
     policy: pull-push
@@ -20,10 +33,7 @@ build-sonar:
       - "${SONAR_USER_HOME}/cache"
       - sonar-scanner/
   
-  before_script:
-    - apk add --no-cache cppcheck
   script: 
-    - cppcheck --enable=all --xml --xml-version=2 . 2> cppcheck-report.xml
     - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
   allow_failure: true
   rules:
