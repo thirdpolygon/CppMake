@@ -13,16 +13,18 @@ stages:
 build-sonar:
   stage: build-sonar
   
-  
   cache:
     policy: pull-push
     key: "sonar-cache-$CI_COMMIT_REF_SLUG"
     paths:
       - "${SONAR_USER_HOME}/cache"
       - sonar-scanner/
-      
+  
+  before_script:
+    - apk add --no-cache cppcheck
   script: 
-  - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
+    - cppcheck --enable=all --xml --xml-version=2 . 2> cppcheck-report.xml
+    - sonar-scanner -Dsonar.host.url="${SONAR_HOST_URL}"
   allow_failure: true
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
