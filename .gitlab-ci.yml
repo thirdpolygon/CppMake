@@ -19,7 +19,7 @@ cppcheck:
     expire_in: 1 hour
 
 build-sonar:
-  stage: build-sonar
+  stage: sonarqube
   image: 
     name: sonarsource/sonar-scanner-cli:11
     entrypoint: [""]
