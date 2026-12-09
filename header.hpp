@@ -134,3 +134,29 @@ class TestNum {
 
 typedef TestNum MyN;
 using realNum = int;
+
+class FriendTarget;
+class FriendClass;
+struct FriendStruct;
+
+class FriendMemberOwner {
+public:
+    void memberFunc(const FriendTarget&);
+};
+
+class FriendTarget {
+    int secret = 0;
+
+    // 1. 전역 함수
+    friend void friendGlobalFunc(const FriendTarget&);
+
+    // 2. 클래스 내부 인라인 정의 함수
+    friend int friendInlineFunc(const FriendTarget& t) { return t.secret; }
+
+    // 3. 다른 클래스의 특정 멤버 함수
+    friend void FriendMemberOwner::memberFunc(const FriendTarget&);
+
+    // 4. friend 클래스 / 구조체
+    friend class FriendClass;
+    friend struct FriendStruct;
+};

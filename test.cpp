@@ -63,6 +63,7 @@ CXChildVisitResult visitor(CXCursor c, CXCursor parent, CXClientData client_data
 		case CXCursor_TypedefDecl:
 		case CXCursor_TypeAliasDecl:
 		case CXCursor_AnnotateAttr:
+		case CXCursor_FriendDecl:
 		default:
 			std::string kind = std::string(*reinterpret_cast<int*>(client_data) * 4, ' ')
 				+ clang_getCString(clang_getCursorKindSpelling(clang_getCursorKind(c)))
