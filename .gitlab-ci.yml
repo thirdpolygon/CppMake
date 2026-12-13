@@ -13,6 +13,11 @@ cppcheck:
     - apt-get update && apt-get install -y cppcheck
     - cppcheck --enable=all --xml --xml-version=2 . 2> cppcheck-report.xml
   allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == 'master'
+    - if: $CI_COMMIT_BRANCH == 'main'
+    - if: $CI_COMMIT_BRANCH == 'develop'
   artifacts:
     paths:
       - cppcheck-report.xml
