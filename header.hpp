@@ -1,5 +1,6 @@
 // header.hpp
 //#define ATTR(...) [[clang::annotate(#__VA_ARGS__)]]
+#include <cstdint>
 #define ATTR(...) __attribute__((annotate(#__VA_ARGS__)))
 
 namespace test {
@@ -31,10 +32,38 @@ namespace {
 	testest testest;
 }
 struct teststruct {};
-union testunion {};
-enum testenum {
+union testunion {
+	int integer;
+	float floating;
+	double x2;
+};
+enum testenum : int;
+enum somethingenum : unsigned int;
+enum testenum : int {
 	red,
 	green
+};
+enum somethingenum : unsigned int {
+	left = 0,
+	right = 1,
+	up = 2,
+	down = 3,
+	forward = 4,
+	backward = 5
+};
+enum {
+	i,
+	am,
+	the,
+	god = 80,
+	because,
+	I,
+	can,
+	be,
+	used,
+	in,
+	global = 100,
+	scope
 };
 
 class A {
@@ -159,4 +188,17 @@ class FriendTarget {
     // 4. friend 클래스 / 구조체
     friend class FriendClass;
     friend struct FriendStruct;
+};
+
+struct BitFieldTest1 {
+	unsigned int something : 4;
+	unsigned int notthing : 8;
+	unsigned int foo : 7;
+	unsigned int bar : 1;
+	unsigned int is_fucked : 3;
+	int anything : 3;
+	long everything: 42;
+	int smartthings: 1;
+	uint64_t unthing: 53;
+	uint64_t whatthing: 3;
 };
