@@ -37,9 +37,9 @@ int main(void)
 }
 
 #define COUTLEFT std::cout << std::left << std::setw(45)
-#define IOUT COUTLEFT << indent
-#define ISOUT(TITLE, CONTENT) IOUT + "  " #TITLE << "'" << CONTENT << "'\n";
-#define INOUT(TITLE, CONTENT) IOUT + "  " #TITLE << CONTENT << "\n";
+#define IOUT COUTLEFT << indent  // Indented cOUT
+#define ISOUT(TITLE, CONTENT) IOUT + "  " #TITLE << "'" << CONTENT << "'\n"; // Indented String cOUT
+#define INOUT(TITLE, CONTENT) IOUT + "  " #TITLE << CONTENT << "\n";  // Indented Number cOUT
 CXChildVisitResult thpg::cppmake::parse::visitor(CXCursor c, CXCursor parent, CXClientData client_data)
 {
 	if (clang_Location_isFromMainFile(clang_getCursorLocation(c)) == 0)
